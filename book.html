@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>LB HOTEL - Book</title>
+
+   <!-- font awesome cdn link  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+   <!-- custom css file link  -->
+   <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- header section starts  -->
+<section class="header">
+   <a href="index.html" class="logo">LB HOTEL.</a>
+
+   <nav class="navbar">
+      <a href="index.html">home</a>
+      <a href="about.html">about</a>
+      <a href="gallery.html">gallery</a>
+      <a href="services.html">services</a>
+      <a href="book.html">book</a>
+   </nav>
+
+   <div id="menu-btn" class="fas fa-bars"></div>
+</section>
+<!-- header section ends -->
+
+<div class="heading" style="background:url(images/header-bg-3.jpg) no-repeat">
+   <h1>Experience the difference</h1>
+</div>
+
+<!-- booking section starts  -->
+<section class="booking">
+
+   <h1 class="heading-title">book your room!</h1>
+
+   <form id="book-form" class="book-form">
+
+      <div class="flex">
+         <div class="inputBox">
+            <span>name :</span>
+            <input type="text" placeholder="enter your name" name="name" required>
+         </div>
+         <div class="inputBox">
+            <span>email :</span>
+            <input type="email" placeholder="enter your email" name="email" required>
+         </div>
+         <div class="inputBox">
+            <span>phone :</span>
+            <input type="number" placeholder="enter your number" name="phone" required>
+         </div>
+         <div class="inputBox">
+            <span>address :</span>
+            <input type="text" placeholder="enter your address" name="address">
+         </div>
+         <div class="inputBox">
+            <span>room number :</span>
+            <input type="text" placeholder="enter your room number" name="room_number">
+         </div>
+         <div class="inputBox">
+            <span>how many :</span>
+            <input type="number" placeholder="number of guests" name="guests" min="1" required>
+         </div>
+         <div class="inputBox">
+            <span>arrivals :</span>
+            <input type="date" name="arrivals" required>
+         </div>
+         <div class="inputBox">
+            <span>leaving :</span>
+            <input type="date" name="leaving" required>
+         </div>
+      </div>
+
+      <input type="submit" value="submit" class="btn" name="send">
+
+      <p id="book-message" style="display:none;text-align:center;font-size:18px;margin-top:20px;"></p>
+
+   </form>
+
+</section>
+<!-- booking section ends -->
+
+<!-- footer section starts  -->
+<section class="footer">
+
+   <div class="box-container">
+
+      <div class="box">
+         <h3>quick links</h3>
+         <a href="index.html"> <i class="fas fa-angle-right"></i> home</a>
+         <a href="about.html"> <i class="fas fa-angle-right"></i> about</a>
+         <a href="gallery.html"> <i class="fas fa-angle-right"></i> gallery</a>
+         <a href="services.html"> <i class="fas fa-angle-right"></i> services</a>
+         <a href="book.html"> <i class="fas fa-angle-right"></i> book</a>
+      </div>
+
+      <div class="box">
+         <h3>extra links</h3>
+         <a href="#"> <i class="fas fa-angle-right"></i> ask questions</a>
+         <a href="about.html"> <i class="fas fa-angle-right"></i> about us</a>
+         <a href="#"> <i class="fas fa-angle-right"></i> privacy policy</a>
+         <a href="#"> <i class="fas fa-angle-right"></i> terms of use</a>
+      </div>
+
+      <div class="box">
+         <h3>contact info</h3>
+         <a href="tel:09458448739"> <i class="fas fa-phone"></i> 09458448739 </a>
+         <a href="tel:09621948065"> <i class="fas fa-phone"></i> 09621948065 </a>
+         <a href="mailto:auhsojongitwalak@gmail.com"> <i class="fas fa-envelope"></i> auhsojongitwalak@gmail.com </a>
+         <a href="#"> <i class="fas fa-map"></i> Bayog Los Banos Laguna </a>
+      </div>
+
+      <div class="box">
+         <h3>follow us</h3>
+         <a href="#"> <i class="fab fa-facebook-f"></i> facebook </a>
+         <a href="#"> <i class="fab fa-twitter"></i> twitter </a>
+         <a href="#"> <i class="fab fa-instagram"></i> instagram </a>
+      </div>
+
+   </div>
+
+   <div class="credit"> created by <span>JOSHUA KALAW</span></div>
+
+</section>
+<!-- footer section ends -->
+
+<script>
+   // Static booking form: no database. Validates the dates and shows a confirmation message.
+   const form = document.getElementById('book-form');
+   const msg = document.getElementById('book-message');
+   form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const arrive = form.arrivals.value, leave = form.leaving.value;
+      msg.style.display = 'block';
+      if (leave <= arrive) {
+         msg.style.color = '#c0392b';
+         msg.textContent = 'Leaving date must be after the arrival date.';
+         return;
+      }
+      msg.style.color = '#27ae60';
+      msg.textContent = 'Thank you, ' + form.name.value + '! Your booking request for ' + arrive + ' to ' + leave + ' has been received.';
+      form.reset();
+   });
+</script>
+
+<!-- custom js file link  -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
